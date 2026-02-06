@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - House Price Prediction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+            position: relative;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Animated background elements */
+        .animated-bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+        
+        /* Animated house icons */
+        .house-icon {
+            width: 80px;
+            height: 80px;
+            animation: float 8s ease-in-out infinite, pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Animated gradient text */
+        .gradient-text-animated {
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientFlow 8s ease infinite;
+        }
+        
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Main content positioning */
+        .main-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Glassmorphism effect */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background Container -->
+    <div class="animated-bg-container">
+        <!-- Floating House Icons -->
+        <svg class="floating-shape house-icon" viewBox="0 0 100 100" fill="white">
+            <path d="M20 50 L20 80 L30 80 L30 60 L70 60 L70 80 L80 80 L80 50 M50 20 L30 45 L70 45"/>
+        </svg>
+        <svg class="floating-shape house-icon" style="top: 15%; right: 5%;" viewBox="0 0 100 100" fill="white">
+            <path d="M20 50 L20 80 L30 80 L30 60 L70 60 L70 80 L80 80 L80 50 M50 20 L30 45 L70 45"/>
+        </svg>
+        <svg class="floating-shape house-icon" style="bottom: 20%; left: 8%;" viewBox="0 0 100 100" fill="white">
+            <path d="M20 50 L20 80 L30 80 L30 60 L70 60 L70 80 L80 80 L80 50 M50 20 L30 45 L70 45"/>
+        </svg>
+
+        <!-- Floating Geometric Shapes -->
+        <div class="floating-shape" style="width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,0.1); top: 20%; left: 10%;"></div>
+        <div class="floating-shape" style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); top: 50%; right: 5%; animation-delay: 2s;"></div>
+    </div>
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                    🏠 House Price Prediction
+                </h1>
+                <ul class="flex gap-6">
+                    <li><a href="/" class="text-white hover:text-yellow-200 font-semibold transition">Predict</a></li>
+                    <li><a href="/about" class="text-white hover:text-yellow-200 font-semibold transition">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow relative z-10">
+        <div class="main-content">
+            <div class="about-section">
+                <h2 class="text-5xl font-bold gradient-text-animated text-center mb-12" style="letter-spacing: -1.5px; line-height: 1.2;">
+                    About This Project 📖
+                </h2>
+                
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-blue-500 mb-6 glass-effect hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #2563eb; letter-spacing: -0.5px; font-weight: 700;">📊 Project Overview</h3>
+                    <p class="text-gray-700 leading-relaxed" style="font-weight: 400; letter-spacing: 0.2px;">
+                        This is a Machine Learning application that predicts house prices based on various features
+                        such as size, location, number of bedrooms, and other property characteristics.
+                    </p>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-green-500 mb-6 glass-effect hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <h3 class="text-2xl font-bold mb-4" style="color: #16a34a; letter-spacing: -0.5px; font-weight: 700;">🎯 Objective</h3>
+                    <p class="text-gray-700 leading-relaxed" style="font-weight: 400; letter-spacing: 0.2px;">
+                        To build a regression model that accurately predicts house prices using historical housing data
+                        and machine learning techniques.
+                    </p>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-purple-500 mb-6 glass-effect hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <h3 class="text-2xl font-bold mb-6" style="color: #9333ea; letter-spacing: -0.5px; font-weight: 700;">💡 How It Works</h3>
+                    <ol class="space-y-3 text-gray-700 list-decimal list-inside" style="font-weight: 400; letter-spacing: 0.2px;">
+                        <li><strong style="font-weight: 600; color: #1f2937;">Data Loading:</strong> Boston Housing dataset with 506 samples and 13 features</li>
+                        <li><strong style="font-weight: 600; color: #1f2937;">Data Exploration:</strong> Analyze distributions and relationships</li>
+                        <li><strong style="font-weight: 600; color: #1f2937;">Preprocessing:</strong> Handle missing values and normalize features</li>
+                        <li><strong>Model Training:</strong> Linear Regression model trained on training data</li>
+                        <li><strong>Evaluation:</strong> Model performance measured using MSE, RMSE, MAE, and R² Score</li>
+                        <li><strong>Prediction:</strong> User inputs features and gets price prediction</li>
+                    </ol>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-orange-500 mb-6 glass-effect hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+                    <h3 class="text-2xl font-bold text-orange-600 mb-4">📈 Model Performance</h3>
+                    <table class="w-full text-gray-700">
+                        <tr class="border-b">
+                            <td class="py-2"><strong>Model Type:</strong></td>
+                            <td class="py-2">Linear Regression</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-2"><strong>Number of Features:</strong></td>
+                            <td class="py-2">{{ model_info.features }}</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2"><strong>Status:</strong></td>
+                            <td class="py-2">{{ model_info.status }}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-red-500 mb-6">
+                    <h3 class="text-2xl font-bold text-red-600 mb-4">🔧 Technical Skills Demonstrated</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✓ Handling tabular data with Pandas</li>
+                        <li>✓ Exploratory Data Analysis (EDA)</li>
+                        <li>✓ Data preprocessing and normalization (StandardScaler)</li>
+                        <li>✓ Train/test splitting and model validation</li>
+                        <li>✓ Regression modeling (Linear Regression)</li>
+                        <li>✓ Evaluation metrics (MSE, RMSE, MAE, R²)</li>
+                        <li>✓ Feature engineering and importance</li>
+                        <li>✓ Model deployment with Flask</li>
+                        <li>✓ RESTful API design</li>
+                        <li>✓ Web application development</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-indigo-500 mb-6">
+                    <h3 class="text-2xl font-bold text-indigo-600 mb-4">📚 Technologies Used</h3>
+                    <table class="w-full text-gray-700">
+                        <tr class="border-b">
+                            <td class="py-2"><strong>Backend:</strong></td>
+                            <td class="py-2">Python, Flask</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-2"><strong>ML Libraries:</strong></td>
+                            <td class="py-2">Scikit-learn, NumPy, Pandas</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-2"><strong>Frontend:</strong></td>
+                            <td class="py-2">HTML, CSS, JavaScript, Tailwind CSS</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2"><strong>Model Persistence:</strong></td>
+                            <td class="py-2">Pickle</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-cyan-500 mb-6">
+                    <h3 class="text-2xl font-bold text-cyan-600 mb-4">🚀 Key Features</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>✨ User-friendly web interface</li>
+                        <li>✨ Real-time price predictions</li>
+                        <li>✨ Normalized feature inputs</li>
+                        <li>✨ Comprehensive error handling</li>
+                        <li>✨ RESTful API endpoints</li>
+                        <li>✨ Production-ready deployment</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-pink-500 mb-6">
+                    <h3 class="text-2xl font-bold text-pink-600 mb-4">📖 How to Use</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Step 1: Train the Model</h4>
+                            <code class="block bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm mb-2">python train_model.py</code>
+                            <p class="text-gray-700">This will load the Boston Housing dataset, preprocess it, train the Linear Regression model, and save it.</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Step 2: Start the Web Application</h4>
+                            <code class="block bg-gray-900 text-green-400 p-3 rounded-lg font-mono text-sm mb-2">python app.py</code>
+                            <p class="text-gray-700">This will start the Flask web server on http://localhost:5000</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-2">Step 3: Make Predictions</h4>
+                            <p class="text-gray-700">Navigate to <a href="/" class="text-blue-600 hover:text-blue-800 font-semibold">the prediction page</a>, fill in the house features, and click "Predict Price".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-teal-500 mb-6">
+                    <h3 class="text-2xl font-bold text-teal-600 mb-4">📊 Evaluation Metrics Explained</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><strong>MSE (Mean Squared Error):</strong> Average squared difference between predicted and actual values. Lower is better.</li>
+                        <li><strong>RMSE (Root Mean Squared Error):</strong> Square root of MSE. Same unit as target variable.</li>
+                        <li><strong>MAE (Mean Absolute Error):</strong> Average absolute difference between predicted and actual values.</li>
+                        <li><strong>R² Score:</strong> Proportion of variance explained by the model (0-1). Closer to 1 is better.</li>
+                    </ul>
+                </div>
+
+                <div class="p-6 bg-white bg-opacity-95 rounded-2xl shadow-lg border-l-4 border-lime-500 mb-6">
+                    <h3 class="text-2xl font-bold text-lime-600 mb-4">🎓 Learning Outcomes</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <li>Understanding regression problems and how to solve them</li>
+                        <li>Data preprocessing and feature normalization</li>
+                        <li>Model training and evaluation</li>
+                        <li>Feature importance and model interpretation</li>
+                        <li>Deployment of ML models as web services</li>
+                        <li>Building user interfaces for ML applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-gray-900 to-black text-white py-6 mt-12 text-center">
+        <p class="text-sm">&copy; 2026 House Price Prediction | ML Model Based | Linear Regression</p>
+    </footer>
+</body>
+</html>
